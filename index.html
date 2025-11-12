@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Show Hide Password jQuery</title>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="password"], input[type="text"] {
+      width: 200px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    #togglePassword {
+      margin-left: 10px;
+      cursor: pointer;
+      background: #131314;
+      color: white;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <label for="password">Password:</label><br>
+    <input type="password" id="password" placeholder="Masukkan password">
+    <button id="togglePassword">Show</button>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $("#togglePassword").click(function() {
+        const input = $("#password");
+        const type = input.attr("type") === "password" ? "text" : "password";
+        input.attr("type", type);
+
+        
+        $(this).text(type === "password" ? "Show" : "Hide");
+      });
+    });
+  </script>
+
+</body>
+</html>
